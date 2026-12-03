@@ -17,8 +17,8 @@ The existing **Publish** workflow handles publishing. Merging the tracking PR
 does not publish packages or create tags or GitHub releases.
 
 For local release preparation, run `npm run version-packages`.
-The lockfile refresh keeps new tooling dependencies nested to preserve the
-existing development tools' Node.js typings.
+The Node.js typings stay pinned to the existing version for compatibility with
+the current TypeScript toolchain.
 Changes merged before this setup still need a one-time review and changesets for
 anything that needs releasing; initialization does not backfill release notes.
 
