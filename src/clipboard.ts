@@ -24,20 +24,25 @@ function copySelection(node: Element): Promise<void> {
 
   selection.removeAllRanges()
 
-  const range = document.createRange()
-  range.selectNodeContents(node)
-  selection.addRange(range)
+  try {
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    selection.addRange(range)
 
-  document.execCommand('copy')
-  selection.removeAllRanges()
-  return Promise.resolve()
+    if (!document.execCommand('copy')) {
+      throw new Error('Copy command failed')
+    }
+    return Promise.resolve()
+  } finally {
+    selection.removeAllRanges()
+  }
 }
 
 export function copyNode(node: Element): Promise<void> {
   return copyText(node.textContent || '')
 }
 
-export function copyText(text: string): Promise<void> {
+export async function copyText(text: string): Promise<void> {
   const normalized = normalizeText(text)
 
   if ('clipboard' in navigator) {
@@ -46,12 +51,14 @@ export function copyText(text: string): Promise<void> {
 
   const body = document.body
   if (!body) {
-    return Promise.reject(new Error())
+    throw new Error()
   }
 
   const node = createNode(normalized)
   body.appendChild(node)
-  copySelection(node)
-  body.removeChild(node)
-  return Promise.resolve()
+  try {
+    await copySelection(node)
+  } finally {
+    body.removeChild(node)
+  }
 }
