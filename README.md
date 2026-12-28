@@ -68,8 +68,9 @@ remove the `value` attribute with `element.removeAttribute('value')`.
 
 ## Events
 
-After copying to the clipboard, a `clipboard-copy` event is dispatched from
-the `<clipboard-copy>` element:
+After a successful copy, a `clipboard-copy` event is dispatched from
+the `<clipboard-copy>` element. Failed copies, including failures in the legacy
+fallback, do not dispatch this event.
 
 ```js
 document.addEventListener('clipboard-copy', function(event) {
